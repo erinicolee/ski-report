@@ -4,7 +4,20 @@ SHORT = {"Breckenridge": "Breck", "Arapahoe Basin": "A-Basin", "Copper Mountain"
 RANK = {"GO": 0, "MAYBE": 1, "SKIP": 2}
 
 
+def date_label(app):
+    """The app's date line, or our own (e.g. "SUN · DEC 20") when the app leaves it out, as it does some mornings."""
+    if app.get("date_label"):
+        return app["date_label"]
+    from datetime import datetime, timedelta
+    from zoneinfo import ZoneInfo
+    d = datetime.now(ZoneInfo("America/Denver"))
+    if str(app.get("when", "")).upper() == "TOMORROW":
+        d += timedelta(days=1)
+    return f"{d:%a} · {d:%b} {d.day}".upper()
+
+
 def build(app):
+    app = {**app, "date_label": date_label(app)}
     rows = [m for m in app["mountains"] if m["id"] in POST_MOUNTAINS]
     if not rows:
         raise RuntimeError("None of the posted mountains were in the app's table")
