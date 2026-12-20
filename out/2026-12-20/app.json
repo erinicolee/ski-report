@@ -1,0 +1,127 @@
+{
+ "when": "TODAY",
+ "date_label": "",
+ "app_verdict": "SKIP",
+ "app_headline": "Vail came closest",
+ "app_sub": "No fresh snow",
+ "note": "Every mountain looks about the same today: no fresh snow anywhere. We named Vail, the closest to a Go: the lightest wind (gusts near 22 vs 26 mph at Winter Park).",
+ "updated": "Updated 7:25 AM",
+ "mountains": [
+  {
+   "id": "vail",
+   "name": "Vail",
+   "snow_in": 0,
+   "gust_mph": 22,
+   "feels_f": 12,
+   "call": "SKIP"
+  },
+  {
+   "id": "wp",
+   "name": "Winter Park",
+   "snow_in": 0,
+   "gust_mph": 26,
+   "feels_f": 12,
+   "call": "SKIP"
+  },
+  {
+   "id": "keystone",
+   "name": "Keystone",
+   "snow_in": 0,
+   "gust_mph": 26,
+   "feels_f": 12,
+   "call": "SKIP"
+  },
+  {
+   "id": "copper",
+   "name": "Copper",
+   "snow_in": 0,
+   "gust_mph": 30,
+   "feels_f": 9,
+   "call": "SKIP"
+  },
+  {
+   "id": "abasin",
+   "name": "Arapahoe Basin",
+   "snow_in": 0,
+   "gust_mph": 33,
+   "feels_f": 5,
+   "call": "SKIP"
+  },
+  {
+   "id": "breck",
+   "name": "Breckenridge",
+   "snow_in": 0,
+   "gust_mph": 35,
+   "feels_f": 13,
+   "call": "SKIP"
+  },
+  {
+   "id": "loveland",
+   "name": "Loveland",
+   "snow_in": 0,
+   "gust_mph": 38,
+   "feels_f": 12,
+   "call": "SKIP"
+  },
+  {
+   "id": "eldora",
+   "name": "Eldora",
+   "snow_in": 0,
+   "gust_mph": 48,
+   "feels_f": 26,
+   "call": "SKIP"
+  }
+ ],
+ "days": [
+  {
+   "cells": [
+    "MONKeystone",
+    "0",
+    "39",
+    "14",
+    "SKIP"
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "TUEVail",
+    "4.1",
+    "21",
+    "-13",
+    "MAYBE"
+   ],
+   "call": "MAYBE"
+  },
+  {
+   "cells": [
+    "WEDVail",
+    "1",
+    "29",
+    "-26",
+    "SKIP"
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "THUKeystone",
+    "0",
+    "37",
+    "-21",
+    "SKIP"
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "FRIVail",
+    "0",
+    "21",
+    "4",
+    "SKIP"
+   ],
+   "call": "SKIP"
+  }
+ ]
+}
