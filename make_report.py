@@ -40,9 +40,11 @@ def main():
     render.story(r).save(out / "story.jpg", quality=92)
     (out / "caption.txt").write_text(caption.caption(r))
     if not a.no_reel:
+        track = Path(__file__).resolve().parent / "audio" / f'{"storm" if r.get("storm") else r["verdict"].lower()}.m4a'
+        audio_in = ["-i", str(track)] if track.exists() else ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo"]
         ff = subprocess.Popen(
             ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", "30",
-             "-i", "-", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-shortest",
+             "-i", "-", *audio_in, "-shortest",
              "-c:v", "libx264", "-pix_fmt", "yuv420p", "-profile:v", "high", "-crf", "20", "-movflags", "+faststart",
              "-c:a", "aac", "-b:a", "128k", str(out / "reel.mp4")],
             stdin=subprocess.PIPE)
