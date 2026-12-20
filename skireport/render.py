@@ -278,7 +278,9 @@ def cover_card(r, W=1080, H=1350, snow_t=None, reveal=1.0):
     top = 250 if portrait else 70
     horizon = int(H * (.50 if portrait else .52))
     img = scenery(W, H, v, 4242, horizon).copy().convert("RGBA")
-    img.alpha_composite(snow_layer(W, H, 170 if portrait else 150, 99, 3.3 if snow_t is None else snow_t))
+    storm = r.get("storm")
+    img.alpha_composite(snow_layer(W, H, (420 if storm else 170) if portrait else (360 if storm else 150), 99,
+                                   3.3 if snow_t is None else snow_t, 1.6 if storm else 1.0))
     d = ImageDraw.Draw(img)
     X = 72
     brand_bar(d, W, X, top, r, right="DAILY SKI REPORT")
@@ -286,7 +288,9 @@ def cover_card(r, W=1080, H=1350, snow_t=None, reveal=1.0):
     y = top + 120
     d.ellipse((X, y + 10, X + 16, y + 26), fill=CALL[v])
     w = spaced(d, (X + 28, y), when, mono(26, True), INK)
-    spaced(d, (X + 28 + w + 26, y), r["date_label"], mono(26), DIM)
+    w2 = spaced(d, (X + 28 + w + 26, y), r["date_label"], mono(26), DIM)
+    if storm:
+        pill(d, W - X, y - 8, "POWDER ALERT", CALL["MAYBE"], h=48, size=22, anchor="r")
     vf = bebas(int(400 * (0.85 + 0.15 * reveal)))
     vy = y + 40 + vf.size * .78
     d.text((X - 12, vy), v + ".", font=vf, fill=CALL[v], anchor="ls")
@@ -361,7 +365,7 @@ def reel_frames(r, fps=30):
     """Intro, the day's call, one beat per mountain, call to action, with snow falling throughout."""
     W, H = 1080, 1920
     v = r["verdict"]
-    scenes = [("intro", 1.8), ("cover", 2.6)] + [("m", 1.7, m) for m in r["rows"]] + [("cta", 2.4)]
+    scenes = [("hook", 1.4), ("cover", 2.4)] + [("m", 1.7, m) for m in r["rows"]] + [("cta", 2.4)]
     t_total = 0.0
     for sc in scenes:
         kind, dur = sc[0], sc[1]
@@ -369,7 +373,9 @@ def reel_frames(r, fps=30):
         for i in range(n):
             lt = i / fps
             t = t_total + lt
-            if kind == "intro":
+            if kind == "hook":
+                frame = hook_frame(r, W, H, lt, t)
+            elif kind == "intro":
                 img = scenery(W, H, v, 4242, int(H * .5)).copy().convert("RGBA")
                 img.alpha_composite(snow_layer(W, H, 200, 7, t, 1.2))
                 d = ImageDraw.Draw(img)
@@ -390,3 +396,39 @@ def reel_frames(r, fps=30):
                 frame = cta_overlay(cover_card(r, W, H, snow_t=t), W, H, ease(lt / .5))
             yield frame
         t_total += dur
+
+
+def hook_frame(r, W, H, lt, t):
+    """First second of the Reel: the verdict slams in with the robot's line, so scrollers stop."""
+    v = r["verdict"]
+    storm = r.get("storm")
+    img = scenery(W, H, v, 4242, int(H * .62)).copy().convert("RGBA")
+    img.alpha_composite(snow_layer(W, H, 520 if storm else 220, 7, t, 1.8 if storm else 1.2))
+    d = ImageDraw.Draw(img)
+    X = 72
+    when = "TODAY" if r["when"].upper() == "TODAY" else "TOMORROW"
+    if storm:
+        pill(d, X, 300, "POWDER ALERT", CALL["MAYBE"], h=60, size=28)
+    spaced(d, (X, 420), f"SHOULD I SKI {when}?", mono(34, True), INK)
+    a = ease(lt / .22)  # slam: starts big, settles
+    vf = bebas(int(560 * (1.35 - .35 * a)))
+    word = v + ("!" if v == "GO" else ".")
+    d.text((W // 2, 1000), word, font=vf, fill=CALL[v], anchor="mm")
+    if lt > .35:
+        b = ease((lt - .35) / .3)
+        qf = archivo(50, 800)
+        lines, cur = [], ""
+        for wd in r["quip"].split():
+            test = (cur + " " + wd).strip()
+            if d.textlength(test, font=qf) > W - 2 * X and cur:
+                lines.append(cur); cur = wd
+            else:
+                cur = test
+        lines.append(cur)
+        y0 = 1330 + 30 * (1 - b)
+        col = tuple(int(c * b + bg * (1 - b)) for c, bg in zip(INK, BG[v]))
+        for i, ln in enumerate(lines):
+            d.text((W // 2, y0 + i * 64), ln, font=qf, fill=col, anchor="mm")
+    logo_mark(d, X, H - 420, 70, BG[v])
+    d.text((X + 90, H - 385), APP_URL, font=archivo(30, 700), fill=INK, anchor="lm")
+    return img.convert("RGB")

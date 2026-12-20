@@ -34,8 +34,16 @@ def build(app):
         "when": app["when"], "date_label": app["date_label"], "verdict": verdict,
         "best": best, "headline": headline, "sub": sub, "rows": rows,
         "outlook": outlook, "updated": app.get("updated", ""),
-        "quip": quip(verdict, app["date_label"]),
+        "quip": quip(verdict, app["date_label"], storm := is_storm(verdict, fresh)),
+        "storm": storm, "fresh": fresh,
     }
+
+
+STORM_INCHES = 6  # this much new snow at any of the five, on a GO/MAYBE day, = powder alert
+
+
+def is_storm(verdict, fresh):
+    return verdict in ("GO", "MAYBE") and fresh >= STORM_INCHES
 
 
 def short(name):
@@ -68,6 +76,15 @@ QUIPS = {
 }
 
 
-def quip(verdict, date_label):
-    options = QUIPS.get(verdict, QUIPS["MAYBE"])
+STORM_QUIPS = [
+    "The robots are calling in sick. So should you.",
+    "Robot status: powder-drunk.",
+    "The robots saw the snow totals and short-circuited.",
+    "Our robot cleared your calendar. You're welcome.",
+    "The robots say: no friends on a powder day.",
+]
+
+
+def quip(verdict, date_label, storm=False):
+    options = STORM_QUIPS if storm else QUIPS.get(verdict, QUIPS["MAYBE"])
     return options[sum(map(ord, date_label)) % len(options)]
