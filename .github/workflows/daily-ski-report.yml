@@ -2,6 +2,10 @@ name: Daily ski report
 on:
   schedule:
     - cron: "30 13 * * *"   # 6:30 AM Mountain Standard Time (7:30 AM once daylight time starts in March)
+    # Backups: GitHub sometimes runs schedules late or skips them. A backup does nothing
+    # if today's post already went out (out/<date>/posted.txt exists).
+    - cron: "15 14 * * *"
+    - cron: "0 15 * * *"
   workflow_dispatch: {}      # "Run workflow" button for a manual run
 permissions:
   contents: write
@@ -12,21 +16,36 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Already posted today?
+        id: gate
+        run: |
+          today=$(TZ=America/Denver date +%F)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -f "out/$today/posted.txt" ]; then
+            echo "Already posted $today; nothing to do."; echo "skip=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=0" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-python@v5
+        if: steps.gate.outputs.skip == '0'
         with: { python-version: "3.12" }
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - run: pip install -r requirements.txt && python -m playwright install --with-deps chromium
-      - name: Read the app and make the post, Story and Reel
+      - if: steps.gate.outputs.skip == '0'
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - if: steps.gate.outputs.skip == '0'
+        run: pip install -r requirements.txt && python -m playwright install --with-deps chromium
+      - if: steps.gate.outputs.skip == '0'
+        name: Read the app and make the post, Story and Reel
         id: make
         run: echo "dir=$(python make_report.py)" >> "$GITHUB_OUTPUT"
-      - name: Put today's files online (Instagram fetches them by URL)
+      - if: steps.gate.outputs.skip == '0'
+        name: Put today's files online (Instagram fetches them by URL)
         run: |
           git config user.name "ski-report-bot"
           git config user.email "ski-report-bot@users.noreply.github.com"
           git add out
           git commit -m "Ski report $(date -u +%F)" || echo "nothing new"
           git push
-      - name: Wait for GitHub Pages to serve today's files
+      - if: steps.gate.outputs.skip == '0'
+        name: Wait for GitHub Pages to serve today's files
         id: url
         run: |
           owner="${GITHUB_REPOSITORY%%/*}"; repo="${GITHUB_REPOSITORY#*/}"
@@ -38,9 +57,17 @@ jobs:
             sleep 20
           done
           echo "url=$url" >> "$GITHUB_OUTPUT"
-      - name: Post to Instagram
+      - if: steps.gate.outputs.skip == '0'
+        name: Post to Instagram
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           DRY_RUN: ${{ vars.DRY_RUN || '1' }}
         run: python publish.py "${{ steps.make.outputs.dir }}" "${{ steps.url.outputs.url }}"
+      - name: Mark today as posted
+        if: steps.gate.outputs.skip == '0' && (vars.DRY_RUN || '1') == '0'
+        run: |
+          date -u +%FT%TZ > "${{ steps.make.outputs.dir }}/posted.txt"
+          git add out
+          git commit -m "Posted $(TZ=America/Denver date +%F)"
+          git pull --rebase && git push
