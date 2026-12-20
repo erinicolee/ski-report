@@ -51,8 +51,9 @@ def post_story(image_url):
     return _publish(image_url=image_url, media_type="STORIES")
 
 
-def post_reel(video_url, caption):
-    return _publish(video_url=video_url, media_type="REELS", caption=caption, share_to_feed="false")
+def post_reel(video_url, caption, share_to_feed=False):
+    return _publish(video_url=video_url, media_type="REELS", caption=caption,
+                    share_to_feed="true" if share_to_feed else "false")
 
 
 def post_carousel(image_urls, caption):

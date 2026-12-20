@@ -1,0 +1,42 @@
+name: Post one Reel
+# Manual only: posts a single Reel from a folder in extras/ (reel.mp4 + caption.txt).
+on:
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: "Folder in the repo with reel.mp4 and caption.txt"
+        required: true
+        default: "extras/settings-reel"
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Wait for GitHub Pages to serve the video
+        id: url
+        run: |
+          base="${{ vars.MEDIA_BASE_URL }}"
+          [ -z "$base" ] && base="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}"
+          url="$base/${{ inputs.folder }}/reel.mp4"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -I "$url"); echo "$code"
+            [ "$code" = "200" ] && exit 0; sleep 20
+          done
+          exit 1
+      - name: Post to Instagram
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          python -c "
+          import pathlib
+          from skireport import instagram
+          cap = pathlib.Path('${{ inputs.folder }}/caption.txt').read_text()
+          print('reel', instagram.post_reel('${{ steps.url.outputs.url }}', cap, share_to_feed=True))
+          "
