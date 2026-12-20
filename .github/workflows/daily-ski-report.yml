@@ -1,0 +1,46 @@
+name: Daily ski report
+on:
+  schedule:
+    - cron: "30 13 * * *"   # 6:30 AM Mountain Standard Time (7:30 AM once daylight time starts in March)
+  workflow_dispatch: {}      # "Run workflow" button for a manual run
+permissions:
+  contents: write
+concurrency: daily-ski-report
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -r requirements.txt && python -m playwright install --with-deps chromium
+      - name: Read the app and make the post, Story and Reel
+        id: make
+        run: echo "dir=$(python make_report.py)" >> "$GITHUB_OUTPUT"
+      - name: Put today's files online (Instagram fetches them by URL)
+        run: |
+          git config user.name "ski-report-bot"
+          git config user.email "ski-report-bot@users.noreply.github.com"
+          git add out
+          git commit -m "Ski report $(date -u +%F)" || echo "nothing new"
+          git push
+      - name: Wait for GitHub Pages to serve today's files
+        id: url
+        run: |
+          owner="${GITHUB_REPOSITORY%%/*}"; repo="${GITHUB_REPOSITORY#*/}"
+          base="${{ vars.MEDIA_BASE_URL }}"
+          [ -z "$base" ] && base="https://${owner,,}.github.io/${repo}"
+          url="$base/${{ steps.make.outputs.dir }}"
+          for i in $(seq 1 30); do
+            curl -sfI "$url/reel.mp4" >/dev/null && break
+            sleep 20
+          done
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      - name: Post to Instagram
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          DRY_RUN: ${{ vars.DRY_RUN || '1' }}
+        run: python publish.py "${{ steps.make.outputs.dir }}" "${{ steps.url.outputs.url }}"

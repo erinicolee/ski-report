@@ -1,0 +1,41 @@
+"""Turn the app's answer into the post's story: only the mountains we post about."""
+POST_MOUNTAINS = ["keystone", "vail", "breck", "copper", "loveland"]
+SHORT = {"Breckenridge": "Breck", "Arapahoe Basin": "A-Basin", "Copper Mountain": "Copper"}
+RANK = {"GO": 0, "MAYBE": 1, "SKIP": 2}
+
+
+def build(app):
+    rows = [m for m in app["mountains"] if m["id"] in POST_MOUNTAINS]
+    if not rows:
+        raise RuntimeError("None of the posted mountains were in the app's table")
+    # The app lists mountains best first; keep that order.
+    best = min(rows, key=lambda m: (RANK.get(m["call"], 3), rows.index(m)))
+    verdict = best["call"] or app["app_verdict"]
+    name = best["name"]
+    if verdict == "GO":
+        headline = f"{name} is the call"
+    elif verdict == "MAYBE":
+        headline = f"{name} is your best bet"
+    else:
+        headline = f"{name} came closest"
+    fresh = max((m["snow_in"] or 0) for m in rows)
+    if fresh >= 1:
+        sub = f'Up to {fresh:g}" fresh' + (f" at {max(rows, key=lambda m: m['snow_in'] or 0)['name']}" if fresh else "")
+    else:
+        sub = app.get("app_sub") or "No fresh snow"
+    # Next good day among the app's outlook (it may name a mountain we don't post, so keep it generic).
+    outlook = None
+    for d in app.get("days", []):
+        c = d["cells"]
+        if d["call"] in ("GO", "MAYBE") and any(c[0][3:] == m["name"] for m in rows):
+            outlook = {"day": c[0][:3].title(), "mountain": c[0][3:], "snow": c[1], "call": d["call"]}
+            break
+    return {
+        "when": app["when"], "date_label": app["date_label"], "verdict": verdict,
+        "best": best, "headline": headline, "sub": sub, "rows": rows,
+        "outlook": outlook, "updated": app.get("updated", ""),
+    }
+
+
+def short(name):
+    return SHORT.get(name, name)

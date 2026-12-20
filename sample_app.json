@@ -1,0 +1,11 @@
+{"when":"TOMORROW","date_label":"SUN · DEC 20","app_verdict":"SKIP","app_headline":"Vail came closest","app_sub":"No fresh snow","note":"Every mountain looks about the same tomorrow: no fresh snow anywhere.","updated":"Updated 5:04 PM",
+"mountains":[
+{"id":"vail","name":"Vail","snow_in":0,"gust_mph":23,"feels_f":12,"call":"SKIP"},
+{"id":"wp","name":"Winter Park","snow_in":0,"gust_mph":26,"feels_f":12,"call":"SKIP"},
+{"id":"keystone","name":"Keystone","snow_in":0,"gust_mph":28,"feels_f":13,"call":"SKIP"},
+{"id":"copper","name":"Copper","snow_in":0,"gust_mph":30,"feels_f":7,"call":"SKIP"},
+{"id":"abasin","name":"Arapahoe Basin","snow_in":0,"gust_mph":33,"feels_f":6,"call":"SKIP"},
+{"id":"breck","name":"Breckenridge","snow_in":0,"gust_mph":35,"feels_f":12,"call":"SKIP"},
+{"id":"loveland","name":"Loveland","snow_in":0,"gust_mph":38,"feels_f":13,"call":"SKIP"},
+{"id":"eldora","name":"Eldora","snow_in":0,"gust_mph":43,"feels_f":23,"call":"SKIP"}],
+"days":[{"cells":["MONVail","0","37","10","SKIP"],"call":"SKIP"},{"cells":["TUEWinter Park","4","21","-15","MAYBE"],"call":"MAYBE"},{"cells":["WEDWinter Park","1","32","-25","SKIP"],"call":"SKIP"}]}
