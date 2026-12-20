@@ -53,7 +53,7 @@ SCENES = [
     ("pass2", .8, "s1b", "1 · PICK YOUR PASS", "s1b", .45),
     ("limits", 2.0, "s2", "2 · SET YOUR LIMITS", "s2", 1.6),
     ("where", 1.3, "s3", "3 · WHERE YOU START", "s3", .9),
-    ("call", 3.9, "scroll", "THE ROBOTS MAKE THE CALL", None, None),
+    ("call", 3.9, "scroll", "YOU MAKE THE CALL", None, None),
     ("cover", 2.6, None, None, None, None),
     ("cta", 2.4, None, None, None, None),
 ]
