@@ -34,8 +34,40 @@ def build(app):
         "when": app["when"], "date_label": app["date_label"], "verdict": verdict,
         "best": best, "headline": headline, "sub": sub, "rows": rows,
         "outlook": outlook, "updated": app.get("updated", ""),
+        "quip": quip(verdict, app["date_label"]),
     }
 
 
 def short(name):
     return SHORT.get(name, name)
+
+
+# Playful lines in the robots-made-the-call voice. One is picked per day so it varies.
+QUIPS = {
+    "GO": [
+        "A robot told me to skip work today.",
+        "The robots checked. Call in sick.",
+        "Our robot says: ski first, email later.",
+        "Robots ran the numbers. Go get it.",
+        "The algorithm wants you on the chairlift.",
+    ],
+    "MAYBE": [
+        "The robots are on the fence.",
+        "Our robot shrugged. Your call.",
+        "The robots say: maybe pack a thermos.",
+        "Robots can't decide. Flip a ski.",
+        "Half the robots said go. Half said nap.",
+    ],
+    "SKIP": [
+        "The robots told me to stay inside.",
+        "Our robot says: wax your skis, not your car.",
+        "The robots checked. Couch day.",
+        "A robot told me to go to work today. Rude.",
+        "Robots say skip. Hot cocoa says yes.",
+    ],
+}
+
+
+def quip(verdict, date_label):
+    options = QUIPS.get(verdict, QUIPS["MAYBE"])
+    return options[sum(map(ord, date_label)) % len(options)]

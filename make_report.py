@@ -2,7 +2,7 @@
 
     python make_report.py                 # read the live app (needs Playwright + Chromium)
     python make_report.py --sample sample_app.json   # use saved app data
-Writes out/<date>/post.jpg, story.jpg, reel.mp4, caption.txt, report.json
+Writes out/<date>/card-1..6.jpg (carousel), post.jpg, story.jpg, reel.mp4, caption.txt, report.json
 """
 import argparse
 import json
@@ -32,6 +32,10 @@ def main():
     out = Path(a.out) / day
     out.mkdir(parents=True, exist_ok=True)
     (out / "app.json").write_text(json.dumps(app, indent=1))
+    for old in out.glob("card-*.jpg"):
+        old.unlink()
+    for i, card in enumerate(render.carousel(r), 1):
+        card.save(out / f"card-{i}.jpg", quality=92)
     render.feed(r).save(out / "post.jpg", quality=92)
     render.story(r).save(out / "story.jpg", quality=92)
     (out / "caption.txt").write_text(caption.caption(r))

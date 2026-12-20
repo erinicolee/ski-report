@@ -1,4 +1,4 @@
-"""Post today's files to Instagram: feed post, Story, Reel.
+"""Post today's files to Instagram: carousel (cover + one card per mountain), Story, Reel.
 
     python publish.py out/2026-12-20 https://raw.githubusercontent.com/<you>/<repo>/main/out/2026-12-20
 Set DRY_RUN=1 to print what would be posted without posting.
@@ -14,11 +14,17 @@ def main(folder, base_url):
     folder = Path(folder)
     cap = (folder / "caption.txt").read_text()
     base = base_url.rstrip("/")
+    cards = sorted(folder.glob("card-*.jpg"), key=lambda p: int(p.stem.split("-")[1]))
+    card_urls = [f"{base}/{p.name}" for p in cards]
     if os.environ.get("DRY_RUN", "1") != "0":
         print("DRY RUN (set DRY_RUN=0 to post). Would post:")
-        print(f"  feed  {base}/post.jpg\n  story {base}/story.jpg\n  reel  {base}/reel.mp4\n---\n{cap}")
+        print("  carousel " + "\n           ".join(card_urls))
+        print(f"  story    {base}/story.jpg\n  reel     {base}/reel.mp4\n---\n{cap}")
         return
-    print("feed", instagram.post_feed(f"{base}/post.jpg", cap))
+    if card_urls:
+        print("carousel", instagram.post_carousel(card_urls, cap))
+    else:
+        print("feed", instagram.post_feed(f"{base}/post.jpg", cap))
     print("story", instagram.post_story(f"{base}/story.jpg"))
     print("reel", instagram.post_reel(f"{base}/reel.mp4", cap))
 

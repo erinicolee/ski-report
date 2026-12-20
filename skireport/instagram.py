@@ -53,3 +53,14 @@ def post_story(image_url):
 
 def post_reel(video_url, caption):
     return _publish(video_url=video_url, media_type="REELS", caption=caption, share_to_feed="false")
+
+
+def post_carousel(image_urls, caption):
+    """Up to 10 images swiped left to right; the first is the cover."""
+    user = os.environ["IG_USER_ID"]
+    children = []
+    for url in image_urls[:10]:
+        cid = _call("POST", f"{user}/media", image_url=url, is_carousel_item="true")["id"]
+        _wait(cid)
+        children.append(cid)
+    return _publish(media_type="CAROUSEL", children=",".join(children), caption=caption)

@@ -3,9 +3,10 @@
 Every morning this reads the **Should I Ski Today** app (the same GO / MAYBE / SKIP
 call a skier sees), keeps Keystone, Vail, Breckenridge, Copper and Loveland, and makes:
 
-- `post.jpg` — feed post, 1080×1350
+- `card-1.jpg` … `card-6.jpg` — feed carousel: cover card with the day's call, then one bold card per mountain, 1080×1350
+- `post.jpg` — the cover card on its own
 - `story.jpg` — Story, 1080×1920 (keeps clear of Instagram's top and bottom UI)
-- `reel.mp4` — 12-second Reel, 1080×1920, silent track (add trending audio in the app if you like)
+- `reel.mp4` — ~15-second Reel with falling snow, 1080×1920, silent track (add trending audio in the app if you like)
 - `caption.txt` — caption with each mountain's numbers and hashtags
 
 Colors and fonts match the app: dark green for GO, gold for MAYBE, tan for SKIP;
@@ -44,3 +45,4 @@ A system-user token doesn't expire; if you remove the system user, make a new to
 - Limits used for the call (4" snow, 25 mph gusts, 0°F feels-like, the app's defaults): `PREFS` in `skireport/app.py`.
 - Post time: the `cron` line in `.github/workflows/daily-ski-report.yml` (UTC).
 - Look: `skireport/render.py`. Caption text and hashtags: `skireport/caption.py`.
+- Robot one-liners ("A robot told me to skip work today."): `QUIPS` in `skireport/report.py`.

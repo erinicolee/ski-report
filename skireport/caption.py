@@ -6,7 +6,7 @@ EMOJI = {"GO": "🟢", "MAYBE": "🟡", "SKIP": "🟤"}
 
 def caption(r):
     when = "Today" if r["when"].upper() == "TODAY" else "Tomorrow"
-    lines = [f'{when} ({r["date_label"].title()}): {r["verdict"]}. {r["headline"]}.', ""]
+    lines = [r["quip"], "", f'{when} ({r["date_label"].title()}): {r["verdict"]}. {r["headline"]}.', ""]
     for m in r["rows"]:
         lines.append(f'{EMOJI.get(m["call"], "•")} {short(m["name"])}: {m["call"]} · {m["snow_in"]:g}" new · gusts {m["gust_mph"]:g} mph · feels {m["feels_f"]:g}°F')
     o = r.get("outlook")
