@@ -1,11 +1,15 @@
 name: Daily ski report
 on:
   schedule:
-    - cron: "30 13 * * *"   # 6:30 AM Mountain Standard Time (7:30 AM once daylight time starts in March)
-    # Backups: GitHub sometimes runs schedules late or skips them. A backup does nothing
-    # if today's post already went out (out/<date>/posted.txt exists).
-    - cron: "15 14 * * *"
-    - cron: "0 15 * * *"
+    # Target: post at 6:00 AM Mountain. GitHub usually starts scheduled runs ~50 minutes
+    # late, so the run starts early and waits until 5:57 MT before reading the app.
+    # Times are UTC; MST = UTC-7 (add an hour when daylight time starts in March).
+    - cron: "0 12 * * *"    # 5:00 AM MST
+    # Backups in case GitHub drops a run. A backup does nothing if today's post
+    # already went out (out/<date>/posted.txt exists).
+    - cron: "20 12 * * *"
+    - cron: "45 12 * * *"
+    - cron: "30 13 * * *"
   workflow_dispatch: {}      # "Run workflow" button for a manual run
 permissions:
   contents: write
@@ -13,7 +17,7 @@ concurrency: daily-ski-report
 jobs:
   report:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - name: Already posted today?
@@ -32,6 +36,15 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - if: steps.gate.outputs.skip == '0'
         run: pip install -r requirements.txt && python -m playwright install --with-deps chromium
+      - name: Wait until 5:57 AM Mountain (if early)
+        if: steps.gate.outputs.skip == '0'
+        run: |
+          now=$(TZ=America/Denver date +%s)
+          target=$(TZ=America/Denver date -d "today 05:57" +%s)
+          start=$(TZ=America/Denver date -d "today 04:00" +%s)
+          if [ "$now" -ge "$start" ] && [ "$now" -lt "$target" ]; then
+            echo "Waiting $(( (target-now)/60 )) minutes"; sleep $(( target-now ))
+          fi
       - if: steps.gate.outputs.skip == '0'
         name: Read the app and make the post, Story and Reel
         id: make

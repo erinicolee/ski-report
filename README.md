@@ -35,7 +35,7 @@ Bebas Neue, Archivo and Space Mono.
    - Secrets: `IG_USER_ID`, `IG_ACCESS_TOKEN`
    - Variable `DRY_RUN` = `1` to start (makes everything, posts nothing). Set it to `0` to go live.
 5. Actions → "Daily ski report" → **Run workflow** to test. After that it runs daily at
-   6:30 AM Mountain Time.
+   6:00 AM Mountain Time.
 
 A system-user token doesn't expire; if you remove the system user, make a new token.
 
