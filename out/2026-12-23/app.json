@@ -1,0 +1,517 @@
+{
+ "when": "TODAY",
+ "date_label": "",
+ "app_verdict": "SKIP",
+ "app_headline": "Winter Park came closest",
+ "app_sub": "Under your 4\" new snow target",
+ "note": "About and data sources",
+ "updated": "Updated 5:57 AM",
+ "mountains": [
+  {
+   "id": "wp",
+   "name": "Winter Park",
+   "snow_in": 1.5,
+   "gust_mph": 30,
+   "feels_f": -21,
+   "call": "SKIP"
+  },
+  {
+   "id": "loveland",
+   "name": "Loveland",
+   "snow_in": 0.8,
+   "gust_mph": 35,
+   "feels_f": -30,
+   "call": "SKIP"
+  },
+  {
+   "id": "eldora",
+   "name": "Eldora",
+   "snow_in": 0.7,
+   "gust_mph": 33,
+   "feels_f": -20,
+   "call": "SKIP"
+  },
+  {
+   "id": "copper",
+   "name": "Copper",
+   "snow_in": 0.6,
+   "gust_mph": 25,
+   "feels_f": -28,
+   "call": "SKIP"
+  },
+  {
+   "id": "breck",
+   "name": "Breckenridge",
+   "snow_in": 0.5,
+   "gust_mph": 35,
+   "feels_f": -30,
+   "call": "SKIP"
+  },
+  {
+   "id": "abasin",
+   "name": "Arapahoe Basin",
+   "snow_in": 0.4,
+   "gust_mph": 30,
+   "feels_f": -34,
+   "call": "SKIP"
+  },
+  {
+   "id": "keystone",
+   "name": "Keystone",
+   "snow_in": 0.3,
+   "gust_mph": 28,
+   "feels_f": -26,
+   "call": "SKIP"
+  },
+  {
+   "id": "vail",
+   "name": "Vail",
+   "snow_in": 0.3,
+   "gust_mph": 28,
+   "feels_f": -38,
+   "call": "SKIP"
+  }
+ ],
+ "days": [
+  {
+   "cells": [
+    "THUKeystone, 7 more mountains",
+    "0.2",
+    "33",
+    "-23",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "Loveland",
+    "0.4",
+    "47",
+    "-23",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "Eldora",
+    "0.3",
+    "74",
+    "-20",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "Arapahoe Basin",
+    "0.3",
+    "40",
+    "-31",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "Copper",
+    "0.2",
+    "35",
+    "-26",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "Breckenridge",
+    "0.2",
+    "47",
+    "-26",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "Winter Park",
+    "0.2",
+    "35",
+    "-18",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "Vail",
+    "0",
+    "23",
+    "-23",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "FRIVail, 7 more mountains",
+    "0",
+    "21",
+    "2",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "Winter Park",
+    "0",
+    "25",
+    "3",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "Keystone",
+    "0",
+    "28",
+    "1",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "Loveland",
+    "0",
+    "37",
+    "0",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "Breckenridge",
+    "0",
+    "37",
+    "0",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "Copper",
+    "0",
+    "31",
+    "4",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "Arapahoe Basin",
+    "0",
+    "32",
+    "-3",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "Eldora",
+    "0",
+    "32",
+    "18",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "SATVail, 7 more mountains",
+    "0.4",
+    "23",
+    "-8",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "Winter Park",
+    "0.4",
+    "29",
+    "-5",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "Copper",
+    "0.4",
+    "32",
+    "-10",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "Keystone",
+    "0.2",
+    "31",
+    "-6",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "Loveland",
+    "0.2",
+    "39",
+    "-7",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "Breckenridge",
+    "0.2",
+    "41",
+    "-9",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "Arapahoe Basin",
+    "0",
+    "36",
+    "-15",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "Eldora",
+    "0",
+    "49",
+    "-1",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "SUNVail, 7 more mountains",
+    "0.1",
+    "20",
+    "3",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "Winter Park",
+    "0",
+    "22",
+    "6",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "Keystone",
+    "0",
+    "25",
+    "4",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "Eldora",
+    "0",
+    "32",
+    "9",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "Loveland",
+    "0",
+    "35",
+    "3",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "Breckenridge",
+    "0",
+    "35",
+    "2",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "Copper",
+    "0",
+    "28",
+    "4",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "Arapahoe Basin",
+    "0",
+    "30",
+    "-2",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "MONVail, 7 more mountains",
+    "0.4",
+    "12",
+    "5",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "Winter Park",
+    "0.4",
+    "14",
+    "2",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "Keystone",
+    "0.4",
+    "16",
+    "0",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "Breckenridge",
+    "0.4",
+    "18",
+    "1",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "Copper",
+    "0.4",
+    "15",
+    "2",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "Loveland",
+    "0.4",
+    "20",
+    "4",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "Arapahoe Basin",
+    "0.3",
+    "18",
+    "-5",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "Eldora",
+    "0",
+    "23",
+    "10",
+    "SKIP",
+    ""
+   ],
+   "call": "SKIP"
+  }
+ ]
+}
