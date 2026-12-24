@@ -48,7 +48,9 @@ jobs:
       - if: steps.gate.outputs.skip == '0'
         name: Read the app and make the post, Story and Reel
         id: make
-        run: echo "dir=$(python make_report.py)" >> "$GITHUB_OUTPUT"
+        run: |
+          dir=$(python make_report.py)    # stops the job here if the app can't be read
+          echo "dir=$dir" >> "$GITHUB_OUTPUT"
       - if: steps.gate.outputs.skip == '0'
         name: Put today's files online (Instagram fetches them by URL)
         run: |
