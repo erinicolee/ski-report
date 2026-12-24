@@ -1,0 +1,112 @@
+{
+ "when": "TODAY",
+ "date_label": "THU \u00b7 DEC 24",
+ "app_verdict": "SKIP",
+ "app_headline": "Vail came closest",
+ "app_sub": "Under your 4\" new snow target",
+ "note": "",
+ "updated": "Updated 6:42 AM",
+ "mountains": [
+  {
+   "id": "vail",
+   "name": "Vail",
+   "snow_in": 1,
+   "gust_mph": 23,
+   "feels_f": -6,
+   "call": "SKIP"
+  },
+  {
+   "id": "wp",
+   "name": "Winter Park",
+   "snow_in": 0,
+   "gust_mph": 31,
+   "feels_f": -16,
+   "call": "SKIP"
+  },
+  {
+   "id": "breck",
+   "name": "Breckenridge",
+   "snow_in": 0,
+   "gust_mph": 41,
+   "feels_f": -15,
+   "call": "SKIP"
+  },
+  {
+   "id": "loveland",
+   "name": "Loveland",
+   "snow_in": 0,
+   "gust_mph": 46,
+   "feels_f": -18,
+   "call": "SKIP"
+  },
+  {
+   "id": "eldora",
+   "name": "Eldora",
+   "snow_in": 0,
+   "gust_mph": 69,
+   "feels_f": -13,
+   "call": "SKIP"
+  },
+  {
+   "id": "abasin",
+   "name": "Arapahoe Basin",
+   "snow_in": 0,
+   "gust_mph": 37,
+   "feels_f": -20,
+   "call": "SKIP"
+  },
+  {
+   "id": "copper",
+   "name": "Copper",
+   "snow_in": 0,
+   "gust_mph": 28,
+   "feels_f": -6,
+   "call": "SKIP"
+  },
+  {
+   "id": "keystone",
+   "name": "Keystone",
+   "snow_in": 0,
+   "gust_mph": 28,
+   "feels_f": 0,
+   "call": "SKIP"
+  }
+ ],
+ "days": [
+  {
+   "cells": [
+    "FRIVail",
+    "0"
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "SATWinter Park",
+    "1.3"
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "SUNVail",
+    "0.1"
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "MONVail",
+    "0.2"
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "TUEVail",
+    "0"
+   ],
+   "call": "SKIP"
+  }
+ ]
+}
