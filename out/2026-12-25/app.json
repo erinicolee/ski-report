@@ -1,11 +1,11 @@
 {
  "when": "TODAY",
  "date_label": "FRI \u00b7 DEC 25",
- "app_verdict": "SKIP",
- "app_headline": "Winter Park came closest",
- "app_sub": "No fresh snow",
+ "app_verdict": "GO",
+ "app_headline": "Winter Park",
+ "app_sub": "",
  "note": "",
- "updated": "Updated 5:57 AM",
+ "updated": "Updated 6:53 AM",
  "mountains": [
   {
    "id": "wp",
@@ -13,7 +13,7 @@
    "snow_in": 0,
    "gust_mph": 15,
    "feels_f": 16,
-   "call": "SKIP"
+   "call": "GO"
   },
   {
    "id": "keystone",
@@ -21,7 +21,7 @@
    "snow_in": 0,
    "gust_mph": 15,
    "feels_f": 14,
-   "call": "SKIP"
+   "call": "GO"
   },
   {
    "id": "eldora",
@@ -29,7 +29,7 @@
    "snow_in": 0,
    "gust_mph": 18,
    "feels_f": 18,
-   "call": "SKIP"
+   "call": "GO"
   },
   {
    "id": "copper",
@@ -37,7 +37,7 @@
    "snow_in": 0,
    "gust_mph": 21,
    "feels_f": 10,
-   "call": "SKIP"
+   "call": "GO"
   },
   {
    "id": "vail",
@@ -45,7 +45,7 @@
    "snow_in": 0,
    "gust_mph": 22,
    "feels_f": 12,
-   "call": "SKIP"
+   "call": "GO"
   },
   {
    "id": "breck",
@@ -53,7 +53,7 @@
    "snow_in": 0,
    "gust_mph": 24,
    "feels_f": 14,
-   "call": "SKIP"
+   "call": "GO"
   },
   {
    "id": "abasin",
@@ -61,7 +61,7 @@
    "snow_in": 0,
    "gust_mph": 22,
    "feels_f": 5,
-   "call": "SKIP"
+   "call": "GO"
   },
   {
    "id": "loveland",
@@ -69,7 +69,7 @@
    "snow_in": 0,
    "gust_mph": 28,
    "feels_f": 12,
-   "call": "SKIP"
+   "call": "MAYBE"
   }
  ],
  "days": [
@@ -78,35 +78,35 @@
     "SATVail",
     "1.4"
    ],
-   "call": "SKIP"
+   "call": "GO"
   },
   {
    "cells": [
     "SUNKeystone",
     "0.6"
    ],
-   "call": "SKIP"
+   "call": "GO"
   },
   {
    "cells": [
     "MONVail",
     "0.8"
    ],
-   "call": "SKIP"
+   "call": "GO"
   },
   {
    "cells": [
     "TUEWinter Park",
     "0"
    ],
-   "call": "SKIP"
+   "call": "GO"
   },
   {
    "cells": [
     "WEDVail",
     "0"
    ],
-   "call": "SKIP"
+   "call": "GO"
   }
  ]
 }

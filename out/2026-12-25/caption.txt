@@ -1,14 +1,17 @@
-Our robot says: wax your skis, not your car.
+The robots checked. Call in sick.
 
-Today: SKIP. Keystone came closest.
+Today: GO. Keystone is the call.
+Groomer day: no new snow needed. Gusts under 25 mph and feels-like 0°F or warmer.
 
-🟤 Keystone: SKIP · 0" new · gusts 15 mph · feels 14°F
-🟤 Copper: SKIP · 0" new · gusts 21 mph · feels 10°F
-🟤 Vail: SKIP · 0" new · gusts 22 mph · feels 12°F
-🟤 Breck: SKIP · 0" new · gusts 24 mph · feels 14°F
-🟤 Loveland: SKIP · 0" new · gusts 28 mph · feels 12°F
+🟢 Keystone: GO · 0" new · gusts 15 mph · feels 14°F
+🟢 Copper: GO · 0" new · gusts 21 mph · feels 10°F
+🟢 Vail: GO · 0" new · gusts 22 mph · feels 12°F
+🟢 Breck: GO · 0" new · gusts 24 mph · feels 14°F
+🟡 Loveland: MAYBE · 0" new · gusts 28 mph · feels 12°F
 
-Tag your couch-day crew. 🛋️
+Next chance: Sat at Vail (1.4" possible)
+
+Tag who's driving. 🚗
 
 Want the call for your own pass, wind and cold limits? Link in bio → shouldiskitoday.web.app
 
