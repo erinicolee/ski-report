@@ -15,8 +15,8 @@ APP_URL = "https://shouldiskitoday.web.app/"
 PREFS = {"version": 1, "pass": "none", "snowTargetIn": 4, "area": "central", "windLimitMph": 25, "coldLimitF": 0}
 # Same limits, but no new snow needed: the call for skiers happy on groomers.
 GROOMER_PREFS = {**PREFS, "snowTargetIn": 0}
-# Same limits, but wind set to "Any" (the app stores that as null).
-ANYWIND_PREFS = {**PREFS, "windLimitMph": None}
+# No new snow needed and wind set to "Any" (the app stores that as null); cold limit stays.
+ANYWIND_PREFS = {**PREFS, "snowTargetIn": 0, "windLimitMph": None}
 PROFILES = {"powder": PREFS, "groomer": GROOMER_PREFS, "anywind": ANYWIND_PREFS}
 HERE = Path(__file__).parent
 HOME_JS = (HERE / "extract_home.js").read_text()

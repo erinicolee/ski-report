@@ -134,7 +134,7 @@ KIND_LABEL = {"powder": "FOR POWDER", "groomer": "FOR GROOMERS", "anywind": "ANY
 KIND_EXPLAIN = {
     "powder": "Powder day: the call needs at least 4\" of new snow, gusts under 25 mph and feels-like 0°F or warmer.",
     "groomer": "Groomer day: no new snow needed. Gusts under 25 mph and feels-like 0°F or warmer.",
-    "anywind": "Any-wind day: wind doesn't count. The call needs at least 4\" of new snow and feels-like 0°F or warmer.",
+    "anywind": "Any-wind day: no new snow needed and wind doesn't count. Just feels-like 0°F or warmer.",
 }
 
 
