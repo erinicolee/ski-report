@@ -1,0 +1,112 @@
+{
+ "when": "TODAY",
+ "date_label": "FRI \u00b7 DEC 25",
+ "app_verdict": "SKIP",
+ "app_headline": "Winter Park came closest",
+ "app_sub": "No fresh snow",
+ "note": "",
+ "updated": "Updated 5:57 AM",
+ "mountains": [
+  {
+   "id": "wp",
+   "name": "Winter Park",
+   "snow_in": 0,
+   "gust_mph": 15,
+   "feels_f": 16,
+   "call": "SKIP"
+  },
+  {
+   "id": "keystone",
+   "name": "Keystone",
+   "snow_in": 0,
+   "gust_mph": 15,
+   "feels_f": 14,
+   "call": "SKIP"
+  },
+  {
+   "id": "eldora",
+   "name": "Eldora",
+   "snow_in": 0,
+   "gust_mph": 18,
+   "feels_f": 18,
+   "call": "SKIP"
+  },
+  {
+   "id": "copper",
+   "name": "Copper",
+   "snow_in": 0,
+   "gust_mph": 21,
+   "feels_f": 10,
+   "call": "SKIP"
+  },
+  {
+   "id": "vail",
+   "name": "Vail",
+   "snow_in": 0,
+   "gust_mph": 22,
+   "feels_f": 12,
+   "call": "SKIP"
+  },
+  {
+   "id": "breck",
+   "name": "Breckenridge",
+   "snow_in": 0,
+   "gust_mph": 24,
+   "feels_f": 14,
+   "call": "SKIP"
+  },
+  {
+   "id": "abasin",
+   "name": "Arapahoe Basin",
+   "snow_in": 0,
+   "gust_mph": 22,
+   "feels_f": 5,
+   "call": "SKIP"
+  },
+  {
+   "id": "loveland",
+   "name": "Loveland",
+   "snow_in": 0,
+   "gust_mph": 28,
+   "feels_f": 12,
+   "call": "SKIP"
+  }
+ ],
+ "days": [
+  {
+   "cells": [
+    "SATVail",
+    "1.4"
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "SUNKeystone",
+    "0.6"
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "MONVail",
+    "0.8"
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "TUEWinter Park",
+    "0"
+   ],
+   "call": "SKIP"
+  },
+  {
+   "cells": [
+    "WEDVail",
+    "0"
+   ],
+   "call": "SKIP"
+  }
+ ]
+}
