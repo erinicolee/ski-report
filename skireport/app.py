@@ -13,6 +13,8 @@ from pathlib import Path
 APP_URL = "https://shouldiskitoday.web.app/"
 # Default limits from the app's own setup screen; pass "none" = all 8 mountains.
 PREFS = {"version": 1, "pass": "none", "snowTargetIn": 4, "area": "central", "windLimitMph": 25, "coldLimitF": 0}
+# Same limits, but no new snow needed: the call for skiers happy on groomers.
+GROOMER_PREFS = {**PREFS, "snowTargetIn": 0}
 HERE = Path(__file__).parent
 HOME_JS = (HERE / "extract_home.js").read_text()
 DAY_JS = (HERE / "extract_day.js").read_text()
@@ -41,7 +43,8 @@ def _read_once(page, timeout_s):
     return home, col, day
 
 
-def read_report(timeout_s=90, tries=3):
+def read_report(timeout_s=90, tries=3, prefs=None):
+    prefs = prefs or PREFS
     from playwright.sync_api import sync_playwright
 
     last = None
@@ -50,7 +53,7 @@ def read_report(timeout_s=90, tries=3):
         for attempt in range(tries):
             page = browser.new_page(viewport={"width": 430, "height": 900}, timezone_id="America/Denver")
             page.add_init_script(
-                f"localStorage.setItem('sist.preferences.v1', {json.dumps(json.dumps(PREFS))});"
+                f"localStorage.setItem('sist.preferences.v1', {json.dumps(json.dumps(prefs))});"
                 "localStorage.setItem('whats-new-seen', '2099-01-01');"
             )
             try:

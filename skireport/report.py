@@ -16,7 +16,7 @@ def date_label(app):
     return f"{d:%a} · {d:%b} {d.day}".upper()
 
 
-def build(app):
+def build(app, kind="powder"):
     app = {**app, "date_label": date_label(app)}
     rows = [m for m in app["mountains"] if m["id"] in POST_MOUNTAINS]
     if not rows:
@@ -47,7 +47,8 @@ def build(app):
         "when": app["when"], "date_label": app["date_label"], "verdict": verdict,
         "best": best, "headline": headline, "sub": sub, "rows": rows,
         "outlook": outlook, "updated": app.get("updated", ""),
-        "quip": quip(verdict, app["date_label"], storm := is_storm(verdict, fresh)),
+        "quip": quip(verdict, app["date_label"] + ("" if kind == "powder" else " g"), storm := is_storm(verdict, fresh) and kind == "powder"),
+        "kind": kind,
         "storm": storm, "fresh": fresh,
     }
 
@@ -101,3 +102,27 @@ STORM_QUIPS = [
 def quip(verdict, date_label, storm=False):
     options = STORM_QUIPS if storm else QUIPS.get(verdict, QUIPS["MAYBE"])
     return options[sum(map(ord, date_label)) % len(options)]
+
+
+def attach_groomer(r, g):
+    """Add the groomer call (same limits, no new snow needed) to the powder report."""
+    calls = {m["id"]: m["call"] for m in g["rows"]}
+    for m in r["rows"]:
+        m["groomer_call"] = calls.get(m["id"], "")
+    r["groomer"] = g
+    if g["verdict"] != r["verdict"] and not r.get("storm"):
+        opts = MIXED_QUIPS
+        r["quip"] = opts[sum(map(ord, r["date_label"])) % len(opts)]
+        r["mixed"] = True
+    good = [m for m in g["rows"] if m["call"] == g["verdict"]]
+    r["groomer_summary"] = f'Groomers: {g["verdict"]}' + (f' at {len(good)} of {len(g["rows"])}' if 0 < len(good) < len(g["rows"]) else "")
+    return r
+
+
+# When powder and groomer calls differ (usually powder SKIP, groomers GO/MAYBE).
+MIXED_QUIPS = [
+    "The robots say: no powder, but the groomers are calling.",
+    "Powder hounds, stay home. Corduroy crew, go.",
+    "Robot verdict: zero fresh, perfect cord.",
+    "No new snow. The robots still want you carving.",
+]

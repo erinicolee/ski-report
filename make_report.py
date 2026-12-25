@@ -17,21 +17,30 @@ from skireport import caption, render, report
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sample", help="app JSON saved earlier, instead of reading the live app")
+    ap.add_argument("--sample-groomer", help="app JSON read with the groomer settings (optional)")
     ap.add_argument("--out", default="out")
     ap.add_argument("--no-reel", action="store_true")
     a = ap.parse_args()
 
+    gapp = None
     if a.sample:
         app = json.loads(Path(a.sample).read_text())
+        if a.sample_groomer:
+            gapp = json.loads(Path(a.sample_groomer).read_text())
     else:
-        from skireport.app import read_report
+        from skireport.app import read_report, GROOMER_PREFS
         app = read_report()
+        gapp = read_report(prefs=GROOMER_PREFS)
     r = report.build(app)
+    if gapp:
+        report.attach_groomer(r, report.build(gapp, kind="groomer"))
 
     day = datetime.now(ZoneInfo("America/Denver")).strftime("%Y-%m-%d")
     out = Path(a.out) / day
     out.mkdir(parents=True, exist_ok=True)
     (out / "app.json").write_text(json.dumps(app, indent=1))
+    if gapp:
+        (out / "app_groomer.json").write_text(json.dumps(gapp, indent=1))
     for old in out.glob("card-*.jpg"):
         old.unlink()
     for i, card in enumerate(render.carousel(r), 1):

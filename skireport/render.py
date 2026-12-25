@@ -252,6 +252,10 @@ def mountain_card(r, m, idx, total, W=1080, H=1350, snow_t=None):
     d.text((X, vy + 54), WORD[v], font=archivo(38, 700, 110), fill=INK, anchor="ls")
     if m is r["best"]:
         pill(d, X + d.textlength(WORD[v], font=archivo(38, 700, 110)) + 22, vy + 18, "BEST BET", CALL[v], h=42, size=18)
+    gc = m.get("groomer_call")
+    if gc in CALL:
+        px = X + pill(d, X, vy + 86, f"POWDER: {v}", CALL[v], h=50, size=22) + 16
+        pill(d, px, vy + 86, f"GROOMERS: {gc}", CALL[gc], h=50, size=22)
     # stats
     th = 190
     ty = 1080 if portrait else (H - 300)
@@ -283,12 +287,13 @@ def cover_card(r, W=1080, H=1350, snow_t=None, reveal=1.0):
                                    3.3 if snow_t is None else snow_t, 1.6 if storm else 1.0))
     d = ImageDraw.Draw(img)
     X = 72
-    brand_bar(d, W, X, top, r, right="DAILY SKI REPORT")
+    kind_label = {"powder": "FOR POWDER", "groomer": "FOR GROOMERS"}.get(r.get("kind")) if (r.get("groomer") or r.get("kind") == "groomer") else None
+    brand_bar(d, W, X, top, r, right="DAILY SKI REPORT" if not kind_label else r["date_label"])
     when = "TODAY" if r["when"].upper() == "TODAY" else "TOMORROW"
     y = top + 120
     d.ellipse((X, y + 10, X + 16, y + 26), fill=CALL[v])
     w = spaced(d, (X + 28, y), when, mono(26, True), INK)
-    w2 = spaced(d, (X + 28 + w + 26, y), r["date_label"], mono(26), DIM)
+    w2 = spaced(d, (X + 28 + w + 26, y), kind_label or r["date_label"], mono(26, bool(kind_label)), CALL[v] if kind_label else DIM)
     if storm:
         pill(d, W - X, y - 8, "POWDER ALERT", CALL["MAYBE"], h=48, size=22, anchor="r")
     vf = bebas(int(400 * (0.85 + 0.15 * reveal)))
@@ -298,7 +303,8 @@ def cover_card(r, W=1080, H=1350, snow_t=None, reveal=1.0):
     while d.textlength(r["headline"], font=hf) > W - 2 * X and hf.size > 30:
         hf = archivo(hf.size - 2, 800, 112)
     d.text((X, vy + 78), r["headline"], font=hf, fill=INK, anchor="ls")
-    d.text((X, vy + 130), r["sub"], font=archivo(32, 500), fill=DIM, anchor="ls")
+    sub = r["sub"] + (f'  ·  {r["groomer_summary"]}' if r.get("groomer_summary") else "")
+    d.text((X, vy + 130), sub, font=archivo(32, 500), fill=DIM, anchor="ls")
     # the robot's quip, in a speech bubble
     qf = archivo(34, 700)
     qw = d.textlength(r["quip"], font=qf)
@@ -344,8 +350,9 @@ def cta_overlay(img, W, H, alpha=1.0):
 
 # ---------- outputs ----------
 def carousel(r):
-    n = len(r["rows"]) + 1
-    return [cover_card(r)] + [mountain_card(r, m, i + 2, n) for i, m in enumerate(r["rows"])]
+    covers = [cover_card(r)] + ([cover_card(r["groomer"])] if r.get("groomer") else [])
+    n = len(r["rows"]) + len(covers)
+    return covers + [mountain_card(r, m, i + 1 + len(covers), n) for i, m in enumerate(r["rows"])]
 
 
 def feed(r):
@@ -365,7 +372,7 @@ def reel_frames(r, fps=30):
     """Intro, the day's call, one beat per mountain, call to action, with snow falling throughout."""
     W, H = 1080, 1920
     v = r["verdict"]
-    scenes = [("hook", 1.4), ("cover", 2.4)] + [("m", 1.7, m) for m in r["rows"]] + [("cta", 2.4)]
+    scenes = [("hook", 1.4), ("cover", 2.4)] + ([("gcover", 2.2)] if r.get("groomer") else []) + [("m", 1.7, m) for m in r["rows"]] + [("cta", 2.4)]
     t_total = 0.0
     for sc in scenes:
         kind, dur = sc[0], sc[1]
@@ -388,6 +395,8 @@ def reel_frames(r, fps=30):
                 frame = img.convert("RGB")
             elif kind == "cover":
                 frame = cover_card(r, W, H, snow_t=t, reveal=ease(lt / .4))
+            elif kind == "gcover":
+                frame = cover_card(r["groomer"], W, H, snow_t=t, reveal=ease(lt / .4))
             elif kind == "m":
                 frame = mountain_card(r, sc[2], 0, 0, W, H, snow_t=t)
                 if lt < .25:  # quick flash-in
