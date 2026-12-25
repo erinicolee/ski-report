@@ -61,6 +61,10 @@ def main():
         ff.stdin.close()
         if ff.wait():
             raise SystemExit("ffmpeg failed")
+    # A fresh token per run: the workflow waits until GitHub Pages serves this exact token,
+    # so Instagram never fetches an older file that sat at the same address.
+    import secrets
+    (out / "stamp.txt").write_text(secrets.token_hex(8))
     print(out)
 
 

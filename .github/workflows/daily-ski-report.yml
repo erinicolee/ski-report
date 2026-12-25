@@ -67,10 +67,15 @@ jobs:
           base="${{ vars.MEDIA_BASE_URL }}"
           [ -z "$base" ] && base="https://${owner,,}.github.io/${repo}"
           url="$base/${{ steps.make.outputs.dir }}"
-          for i in $(seq 1 30); do
-            curl -sfI "$url/reel.mp4" >/dev/null && break
+          stamp=$(cat "${{ steps.make.outputs.dir }}/stamp.txt")
+          for i in $(seq 1 45); do
+            got=$(curl -sf "$url/stamp.txt?nocache=$RANDOM$i" || true)
+            [ "$got" = "$stamp" ] && echo "Pages is serving this run's files" && break
+            [ "$i" = 45 ] && { echo "Pages never served this run's files"; exit 1; }
             sleep 20
           done
+          sleep 30   # let the CDN catch up on the images and video too
+          url="$url|$stamp"
           echo "url=$url" >> "$GITHUB_OUTPUT"
       - if: steps.gate.outputs.skip == '0'
         name: Post to Instagram
