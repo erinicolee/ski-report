@@ -253,6 +253,8 @@ def mountain_card(r, m, idx, total, W=1080, H=1350, snow_t=None):
     if m is r["best"]:
         pill(d, X + d.textlength(WORD[v], font=archivo(38, 700, 110)) + 22, vy + 18, "BEST BET", CALL[v], h=42, size=18)
     gc = m.get("groomer_call")
+    if gc not in CALL and r.get("kind"):
+        pill(d, X, vy + 86, {"powder": "POWDER CALL", "groomer": "GROOMER CALL", "anywind": "ANY-WIND CALL"}[r["kind"]], CALL[v], h=50, size=22)
     if gc in CALL:
         px = X + pill(d, X, vy + 86, f"POWDER: {v}", CALL[v], h=50, size=22) + 16
         pill(d, px, vy + 86, f"GROOMERS: {gc}", CALL[gc], h=50, size=22)
@@ -287,7 +289,7 @@ def cover_card(r, W=1080, H=1350, snow_t=None, reveal=1.0):
                                    3.3 if snow_t is None else snow_t, 1.6 if storm else 1.0))
     d = ImageDraw.Draw(img)
     X = 72
-    kind_label = {"powder": "FOR POWDER", "groomer": "FOR GROOMERS"}.get(r.get("kind")) if (r.get("groomer") or r.get("kind") == "groomer") else None
+    kind_label = {"powder": "FOR POWDER", "groomer": "FOR GROOMERS", "anywind": "ANY WIND"}.get(r.get("kind"))
     brand_bar(d, W, X, top, r, right="DAILY SKI REPORT" if not kind_label else r["date_label"])
     when = "TODAY" if r["when"].upper() == "TODAY" else "TOMORROW"
     y = top + 120

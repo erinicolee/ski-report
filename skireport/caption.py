@@ -6,7 +6,10 @@ EMOJI = {"GO": "🟢", "MAYBE": "🟡", "SKIP": "🟤"}
 
 def caption(r):
     when = "Today" if r["when"].upper() == "TODAY" else "Tomorrow"
+    from .report import KIND_EXPLAIN
     lines = (["🚨 POWDER ALERT 🚨", ""] if r.get("storm") else []) + [r["quip"], "", f'{when}: {r["verdict"]}. {r["headline"]}.', ""]
+    if r.get("kind") in KIND_EXPLAIN and not r.get("groomer"):
+        lines[-1:] = [KIND_EXPLAIN[r["kind"]], ""]
     g = r.get("groomer")
     if g:
         lines[-2] = f'{when} for powder: {r["verdict"]}. {r["headline"]}.'

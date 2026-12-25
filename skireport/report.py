@@ -126,3 +126,18 @@ MIXED_QUIPS = [
     "Robot verdict: zero fresh, perfect cord.",
     "No new snow. The robots still want you carving.",
 ]
+
+
+# Daily rotation (Erin, Dec 25): day 1 powder, day 2 groomers, day 3 any wind. Dec 24 2026 = day 1, so Dec 25 = groomers (Erin).
+ROTATION = ["powder", "groomer", "anywind"]
+KIND_LABEL = {"powder": "FOR POWDER", "groomer": "FOR GROOMERS", "anywind": "ANY WIND"}
+KIND_EXPLAIN = {
+    "powder": "Powder day: the call needs at least 4\" of new snow, gusts under 25 mph and feels-like 0°F or warmer.",
+    "groomer": "Groomer day: no new snow needed. Gusts under 25 mph and feels-like 0°F or warmer.",
+    "anywind": "Any-wind day: wind doesn't count. The call needs at least 4\" of new snow and feels-like 0°F or warmer.",
+}
+
+
+def kind_for(day):
+    from datetime import date
+    return ROTATION[(day - date(2026, 12, 24)).days % len(ROTATION)]
