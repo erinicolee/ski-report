@@ -1,0 +1,232 @@
+{
+ "when": "TODAY",
+ "date_label": "THU \u00b7 DEC 31",
+ "app_verdict": "GO",
+ "app_headline": "Echo",
+ "app_sub": "",
+ "note": "",
+ "updated": "Updated 5:57 AM",
+ "mountains": [
+  {
+   "id": "echo",
+   "name": "Echo",
+   "snow_in": 1,
+   "gust_mph": 22,
+   "feels_f": 29,
+   "call": "GO"
+  },
+  {
+   "id": "granby",
+   "name": "Granby Ranch",
+   "snow_in": 0,
+   "gust_mph": 6,
+   "feels_f": 32,
+   "call": "GO"
+  },
+  {
+   "id": "steamboat",
+   "name": "Steamboat",
+   "snow_in": 0,
+   "gust_mph": 9,
+   "feels_f": 35,
+   "call": "GO"
+  },
+  {
+   "id": "cb",
+   "name": "Crested Butte",
+   "snow_in": 0,
+   "gust_mph": 9,
+   "feels_f": 29,
+   "call": "GO"
+  },
+  {
+   "id": "wp",
+   "name": "Winter Park",
+   "snow_in": 0,
+   "gust_mph": 13,
+   "feels_f": 23,
+   "call": "GO"
+  },
+  {
+   "id": "aspen",
+   "name": "Aspen",
+   "snow_in": 0,
+   "gust_mph": 13,
+   "feels_f": 32,
+   "call": "GO"
+  },
+  {
+   "id": "snowmass",
+   "name": "Snowmass",
+   "snow_in": 0,
+   "gust_mph": 13,
+   "feels_f": 35,
+   "call": "GO"
+  },
+  {
+   "id": "highlands",
+   "name": "Aspen Highlands",
+   "snow_in": 0,
+   "gust_mph": 13,
+   "feels_f": 34,
+   "call": "GO"
+  },
+  {
+   "id": "buttermilk",
+   "name": "Buttermilk",
+   "snow_in": 0,
+   "gust_mph": 13,
+   "feels_f": 31,
+   "call": "GO"
+  },
+  {
+   "id": "beaver",
+   "name": "Beaver Creek",
+   "snow_in": 0,
+   "gust_mph": 14,
+   "feels_f": 29,
+   "call": "GO"
+  },
+  {
+   "id": "keystone",
+   "name": "Keystone",
+   "snow_in": 0,
+   "gust_mph": 15,
+   "feels_f": 24,
+   "call": "GO"
+  },
+  {
+   "id": "copper",
+   "name": "Copper",
+   "snow_in": 0,
+   "gust_mph": 15,
+   "feels_f": 17,
+   "call": "GO"
+  },
+  {
+   "id": "vail",
+   "name": "Vail",
+   "snow_in": 0,
+   "gust_mph": 15,
+   "feels_f": 23,
+   "call": "GO"
+  },
+  {
+   "id": "sunlight",
+   "name": "Sunlight",
+   "snow_in": 0,
+   "gust_mph": 17,
+   "feels_f": 28,
+   "call": "GO"
+  },
+  {
+   "id": "abasin",
+   "name": "Arapahoe Basin",
+   "snow_in": 0,
+   "gust_mph": 18,
+   "feels_f": 10,
+   "call": "GO"
+  },
+  {
+   "id": "telluride",
+   "name": "Telluride",
+   "snow_in": 0,
+   "gust_mph": 20,
+   "feels_f": 27,
+   "call": "GO"
+  },
+  {
+   "id": "powderhorn",
+   "name": "Powderhorn",
+   "snow_in": 0,
+   "gust_mph": 20,
+   "feels_f": 30,
+   "call": "GO"
+  },
+  {
+   "id": "breck",
+   "name": "Breckenridge",
+   "snow_in": 0,
+   "gust_mph": 21,
+   "feels_f": 23,
+   "call": "GO"
+  },
+  {
+   "id": "cooper",
+   "name": "Ski Cooper",
+   "snow_in": 0,
+   "gust_mph": 21,
+   "feels_f": 26,
+   "call": "GO"
+  },
+  {
+   "id": "loveland",
+   "name": "Loveland",
+   "snow_in": 0,
+   "gust_mph": 22,
+   "feels_f": 22,
+   "call": "GO"
+  },
+  {
+   "id": "eldora",
+   "name": "Eldora",
+   "snow_in": 0,
+   "gust_mph": 22,
+   "feels_f": 28,
+   "call": "GO"
+  },
+  {
+   "id": "monarch",
+   "name": "Monarch",
+   "snow_in": 0,
+   "gust_mph": 23,
+   "feels_f": 14,
+   "call": "GO"
+  },
+  {
+   "id": "wolfcreek",
+   "name": "Wolf Creek",
+   "snow_in": 0,
+   "gust_mph": 26,
+   "feels_f": 19,
+   "call": "MAYBE"
+  }
+ ],
+ "days": [
+  {
+   "cells": [
+    "FRIGranby Ranch",
+    "0"
+   ],
+   "call": "GO"
+  },
+  {
+   "cells": [
+    "SATTelluride",
+    "5.3"
+   ],
+   "call": "GO"
+  },
+  {
+   "cells": [
+    "SUNPowderhorn",
+    "7.2"
+   ],
+   "call": "GO"
+  },
+  {
+   "cells": [
+    "MONSteamboat",
+    "1.7"
+   ],
+   "call": "GO"
+  },
+  {
+   "cells": [
+    "TUECrested Butte",
+    "0"
+   ],
+   "call": "GO"
+  }
+ ]
+}
